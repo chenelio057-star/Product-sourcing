@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simulador de ingreso · Precio base ML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <p class="eyebrow">Calculadora · Venta en ML</p>
+  <h1><span class="sc" data-scramble="¿Cuánto te queda de verdad"></span><br><span class="sc" data-scramble="por una venta?"></span></h1>
+  <p class="sub">Escribe el precio al que vendes, o el precio base que te queda. El envío <b>solo se descuenta una vez</b>. El cargo de servicio no es fijo: varía por categoría y precio.</p>
+
+  <div class="flow-grid" aria-label="Flujo de cálculo en tres etapas">
+  <div class="flow-step"><section class="card">
+        <div class="num"><span>01 / ENTRADA</span><b>PRECIO DE VENTA</b></div>
+        <h2>Del precio publicado al precio base</h2>
+        <p class="muted">Lo que ve el cliente en la publicación. <strong class="edit-hint">Puedes editar este importe o el precio base de la derecha.</strong></p>
+
+        <div class="field">
+          <label for="mlPrice">Precio de venta en ML <span class="edit-tag">EDITABLE</span></label>
+          <div class="input-row">
+            <span class="sig">$</span>
+            <input id="mlPrice" type="number" min="0" step="0.01" value="200" inputmode="decimal" />
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <div class="k">Comisión de ML <small>20% del precio de venta</small></div>
+            <div class="v neg" id="s1">− $40.00</div>
+          </li>
+          <li>
+            <div class="k">Subsidio de envío <small id="s2note">se resta si el precio menos comisión es menor a $299</small></div>
+            <div class="v neg" id="s2">− $30.00</div>
+          </li>
+          <li>
+            <div class="k">IVA <small id="s3note">el precio base ya viene con IVA incluido → ÷ 1.16</small></div>
+            <div class="v off" id="s3">130.00 ÷ 1.16</div>
+          </li>
+        </ol>
+
+        <div class="result">
+          <span class="k">Precio base</span>
+          <span class="big" id="baseOut">$112.07</span>
+        </div>
+      </section></div>
+  <div class="flow-link" aria-label="Descuento de comisión, envío e IVA">
+    <span class="flow-arrow">→</span>
+    <span class="flow-caption">Comisión<br>+ envío<br>− IVA</span>
+  </div>
+  <div class="flow-step"><section class="card dark">
+        <div class="num"><span>02 / TU INGRESO</span><b>PRECIO BASE</b></div>
+        <h2>Lo que recibes de la plataforma</h2>
+        <p class="muted">Edita este valor para calcular al instante el precio de venta en ML.</p>
+
+        <div class="field">
+          <label for="baseInput">Precio base <span class="edit-tag">EDITABLE</span></label>
+          <div class="input-row">
+            <span class="sig">$</span>
+            <input id="baseInput" type="number" min="0" step="0.01" value="112.07" inputmode="decimal" />
+          </div>
+        </div>
+
+        <p class="hero-label" style="margin-top:18px">Ingreso que recibes</p>
+        <p class="hero" id="heroOut">$112.07</p>
+        <p class="hero-note">Pago base de la plataforma. El envío ya fue descontado antes de llegar aquí.</p>
+
+        <div class="strike">
+          <div>Subsidio de envío <span class="tag">ya restado en 01</span></div>
+          <div class="old" id="strikeShip">$30.00</div>
+        </div>
+
+        <button class="toggle" id="errToggle" aria-expanded="false" data-magnetic>
+          Ver el error más común <span class="ico">▾</span>
+        </button>
+        <div class="toggle-body" id="errBody">
+          <div>Si vuelves a restar el envío del precio base:</div>
+          <div class="eq" id="errEq">112.07 − 30 = 82.07</div>
+          <div class="warn" id="errWarn">Crees que te faltan $36.90, cuando en realidad solo son $30 ya descontados.</div>
+        </div>
+
+        <div class="refund">
+          <div class="k">Devolución de impuestos <small>estimada · se refleja en el siguiente periodo</small></div>
+          <div class="v" id="refundOut">+$6.90</div>
+        </div>
+
+        <div class="total">
+          <span class="k">Ingreso total estimado</span>
+          <span class="v" id="totalOut">≈ $118.97</span>
+        </div>
+        <p class="total-note">No es un monto fijo: depende de la retención efectuada y del comprobante fiscal del periodo.</p>
+
+        <div class="desg-sum" id="desgSum">
+          <span>IVA final <span class="hl">8%</span></span>
+          <span class="dot">·</span>
+          <span>ISR final <span class="hl">2.5%</span></span>
+          <span class="dot">·</span>
+          <span>devolución <span class="hl" id="refundSum">+$6.90</span> (≈ 5.5%)</span>
+        </div>
+        <button class="desg-toggle" id="desgToggle" aria-expanded="false" data-magnetic>
+          <span class="t">Ver desglose</span><span class="ico">▾</span>
+        </button>
+        <div class="desg-body" id="desgBody">
+          <div class="desg-row">
+            <div class="t">IVA</div>
+            <div class="vals">Mes 1 20% → Mes 2 devuelve 8% → <em>final 8%</em></div>
+          </div>
+          <div class="desg-row">
+            <div class="t">ISR</div>
+            <div class="vals">Mes 1 20% → Mes 2 devuelve 17.5% → <em>final 2.5%</em></div>
+          </div>
+          <div class="desg-row">
+            <div class="t">Devolución</div>
+            <div class="vals" id="desgRefund">≈ $6.90</div>
+          </div>
+          <p class="legal">
+            La plataforma actúa como retenedor y entera las retenciones conforme a las reglas fiscales de México; el reintegro se refleja en el periodo siguiente y depende del comprobante fiscal. Esta calculadora entrega una estimación, no un importe definitivo.
+          </p>
+        </div>
+
+        <div class="costs">
+          <div class="field small" style="margin-top:20px">
+            <label for="cost">Costo del producto</label>
+            <div class="input-row">
+              <span class="sig">$</span>
+              <input id="cost" type="number" min="0" step="0.01" value="40" inputmode="decimal" />
+            </div>
+          </div>
+          <div class="field small" style="margin-top:20px">
+            <label for="log">Logística / empaque</label>
+            <div class="input-row">
+              <span class="sig">$</span>
+              <input id="log" type="number" min="0" step="0.01" value="20" inputmode="decimal" />
+            </div>
+          </div>
+        </div>
+
+        <div class="profit">
+          <span class="k">Utilidad estimada</span>
+          <span class="v pos" id="profitOut">$58.97</span>
+        </div>
+      </section></div>
+  <div class="flow-link" aria-label="Suma del cargo de servicio y del IVA">
+    <span class="flow-arrow">→</span>
+    <span class="flow-caption">Cargo de<br>servicio<br>+ IVA</span>
+  </div>
+  <div class="flow-step"><section class="card">
+        <div class="num"><span>03 / CLIENTE</span><b>PRECIO FINAL</b></div>
+        <h2>Precio de venta aprox.</h2>
+        <p class="muted">Precio base + cargo de servicio + IVA.</p>
+
+        <p class="sale-hero"><span class="approx">≈</span><span id="saleOut">$145.60</span></p>
+
+        <div class="bar" aria-hidden="true">
+          <div class="b-base" id="barBase" style="width:77%"></div>
+          <div class="b-cargo" id="barCargo" style="width:9.2%"></div>
+          <div class="b-iva" id="barIva" style="width:13.8%"></div>
+        </div>
+
+        <div class="legend">
+          <div class="row">
+            <div class="name"><span class="sw" style="background:#514b3f"></span>
+              Precio base<small>lo que recibes tú</small></div>
+            <div class="amt" id="lgBase">$112.07</div>
+          </div>
+          <div class="row">
+            <div class="name"><span class="sw" style="background:#ff7a45"></span>
+              Cargo de servicio<small>no fijo · variable por categoría</small></div>
+            <div class="amt" id="lgCargo">$13.45</div>
+          </div>
+          <div class="row">
+            <div class="name"><span class="sw" style="background:#8e88a8"></span>
+              IVA 16%<small>sobre base + cargo de servicio</small></div>
+            <div class="amt" id="lgIva">$20.08</div>
+          </div>
+        </div>
+
+        <p class="footnote">
+          <b>Cargo de servicio e IVA se suman por encima del precio base</b> y los paga el cliente al momento de comprar. No salen de tu ingreso.
+        </p>
+      </section></div>
+</div>
+
+  <p class="pagefoot">Las cifras dependen de tu categoría, precio y situación fiscal. Revisa tu panel y tus comprobantes.</p>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
