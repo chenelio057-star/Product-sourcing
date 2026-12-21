@@ -1,6 +1,37 @@
 
 (function(){
   "use strict";
+
+  // Puerta de acceso sencilla para GitHub Pages (no sustituye autenticación real).
+  const ACCESS_PASSWORD = "fabio";
+  const ACCESS_SESSION_KEY = "ml_simulator_access";
+  const gate = document.getElementById("accessGate");
+  const accessForm = document.getElementById("accessForm");
+  const accessInput = document.getElementById("accessPassword");
+  const accessError = document.getElementById("accessError");
+
+  function unlockAccess(){
+    document.body.classList.remove("app-locked");
+    if (gate) gate.hidden = true;
+  }
+
+  try {
+    if (sessionStorage.getItem(ACCESS_SESSION_KEY) === "ok") unlockAccess();
+  } catch (_) {}
+
+  if (accessForm) {
+    accessForm.addEventListener("submit", function(event){
+      event.preventDefault();
+      if (accessInput.value === ACCESS_PASSWORD) {
+        try { sessionStorage.setItem(ACCESS_SESSION_KEY, "ok"); } catch (_) {}
+        accessError.textContent = "";
+        unlockAccess();
+      } else {
+        accessError.textContent = "Contraseña incorrecta. Inténtalo de nuevo.";
+        accessInput.select();
+      }
+    });
+  }
   const COM = 0.20;
   const IVA = 0.16;
   const SHIP = 30;
