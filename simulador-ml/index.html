@@ -9,7 +9,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="app-locked">
+<div class="access-gate" id="accessGate">
+  <form class="access-panel" id="accessForm">
+    <div class="access-mark">ML</div>
+    <p class="access-eyebrow">ACCESO PRIVADO</p>
+    <h1>Bienvenido</h1>
+    <p class="access-copy">Introduce la contraseña para acceder al simulador.</p>
+    <label class="access-label" for="accessPassword">Contraseña</label>
+    <input id="accessPassword" class="access-input" type="password" autocomplete="current-password" placeholder="Introduce la contraseña" required />
+    <button class="access-button" type="submit">Entrar al simulador <span>→</span></button>
+    <p class="access-error" id="accessError" role="alert" aria-live="polite"></p>
+  </form>
+  <p class="access-foot">Simulador de ingreso · Mercado Libre</p>
+</div>
 
 <div class="grain" aria-hidden="true"></div>
 
